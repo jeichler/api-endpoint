@@ -23,7 +23,7 @@ RUN ./mvnw -B org.apache.maven.plugins:maven-dependency-plugin:${MVN_DEP_PLUGIN_
 COPY src /code/src
 RUN ./mvnw package -Pnative
 
-FROM quay.io/quarkus/quarkus-distroless-image:2.0@sha256:cb0227a3fc0d002b0e7cdc75345c57d8ccbd2d751294094cf3d8a592f1a50de9
+FROM quay.io/quarkus/quarkus-distroless-image:2.0@sha256:7fd412d517899adabe0c816b93bcd4282a91aee9010dc588ef815e92475a7eef
 LABEL org.opencontainers.image.source="https://github.com/jeichler/api-endpoint"
 COPY --from=build /code/target/*-runner /application
 
